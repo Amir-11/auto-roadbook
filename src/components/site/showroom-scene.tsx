@@ -101,7 +101,7 @@ function Car({
             "#include <map_fragment>\nif (vMapUv.x > 0.5 || (vMapUv.x > 0.25 && vMapUv.y < 0.25)) diffuseColor.rgb = uPaint;",
           );
       };
-      m.customProgramCacheKey = () => "am-showroom-paint";
+      m.customProgramCacheKey = () => "showroom-paint";
       o.material = m;
     });
     const box = new THREE.Box3().setFromObject(object);

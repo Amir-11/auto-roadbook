@@ -69,7 +69,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [range, setRange] = useState<DateRange | undefined>(undefined);
   const [pickupTime, setPickupTime] = useState("10:00");
   const [returnTime, setReturnTime] = useState("10:00");
-  const [selectedCarId, setSelectedCarId] = useState("agya");
+  const [selectedCarId, setSelectedCarId] = useState("picanto");
   const [addons, setAddons] = useState<AddonId[]>(["delivery"]);
   const [compare, setCompare] = useState<string[]>([]);
   const [booking, setBooking] = useState<BookingIntent | null>(null);

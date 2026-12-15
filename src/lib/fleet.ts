@@ -1,12 +1,12 @@
-import agya from "@/assets/cars/agya.webp.asset.json";
-import clio from "@/assets/cars/clio.webp.asset.json";
-import ibiza from "@/assets/cars/ibiza.webp.asset.json";
-import xuv from "@/assets/cars/xuv.webp.asset.json";
-import tiggo from "@/assets/cars/tiggo.webp.asset.json";
-import mg5 from "@/assets/cars/mg5.webp.asset.json";
-import accent from "@/assets/cars/accent.webp.asset.json";
-import ertiga from "@/assets/cars/ertiga.webp.asset.json";
-import jetour from "@/assets/cars/jetour.webp.asset.json";
+import picanto from "@/assets/cars/picanto.webp.asset.json";
+import p208 from "@/assets/cars/p208.webp.asset.json";
+import polo from "@/assets/cars/polo.webp.asset.json";
+import duster from "@/assets/cars/duster.webp.asset.json";
+import sportage from "@/assets/cars/sportage.webp.asset.json";
+import octavia from "@/assets/cars/octavia.webp.asset.json";
+import classec from "@/assets/cars/classec.webp.asset.json";
+import jogger from "@/assets/cars/jogger.webp.asset.json";
+import p5008 from "@/assets/cars/p5008.webp.asset.json";
 
 export type CategoryId = "citadine" | "berline" | "suv" | "luxe" | "monospace";
 
@@ -31,15 +31,15 @@ export const CATEGORIES: { id: CategoryId; fr: string; en: string }[] = [
 ];
 
 export const FLEET: Car[] = [
-  { id: "agya", name: "Toyota Agya BVM", category: "citadine", pricePerDay: 79, deposit: 1500, transmission: "BVM", seats: 5, bags: 2, image: agya.url },
-  { id: "clio", name: "Renault Clio 6", category: "berline", pricePerDay: 84, deposit: 2000, transmission: "BVM", seats: 5, bags: 2, image: clio.url },
-  { id: "ibiza", name: "Seat Ibiza BVM", category: "berline", pricePerDay: 84, deposit: 2000, transmission: "BVM", seats: 5, bags: 2, image: ibiza.url },
-  { id: "xuv", name: "Mahindra XUV 3XO", category: "suv", pricePerDay: 89, deposit: 2000, transmission: "BVM", seats: 5, bags: 3, image: xuv.url },
-  { id: "tiggo", name: "Chery Tiggo X3", category: "suv", pricePerDay: 95, deposit: 1500, transmission: "BVM", seats: 5, bags: 3, image: tiggo.url },
-  { id: "mg5", name: "MG 5", category: "luxe", pricePerDay: 95, deposit: 2000, transmission: "BVA", seats: 5, bags: 3, image: mg5.url },
-  { id: "accent", name: "Hyundai Accent", category: "luxe", pricePerDay: 126, deposit: 3000, transmission: "BVA", seats: 5, bags: 3, image: accent.url },
-  { id: "ertiga", name: "Suzuki Ertiga", category: "monospace", pricePerDay: 142, deposit: 5000, transmission: "BVM", seats: 7, bags: 4, image: ertiga.url },
-  { id: "jetour", name: "Jetour X70 Plus BVA", category: "monospace", pricePerDay: 189, deposit: 7000, transmission: "BVA", seats: 7, bags: 4, image: jetour.url },
+  { id: "picanto", name: "Kia Picanto", category: "citadine", pricePerDay: 70, deposit: 1500, transmission: "BVM", seats: 4, bags: 2, image: picanto.url },
+  { id: "p208", name: "Peugeot 208", category: "berline", pricePerDay: 85, deposit: 2000, transmission: "BVM", seats: 5, bags: 2, image: p208.url },
+  { id: "polo", name: "Volkswagen Polo", category: "berline", pricePerDay: 90, deposit: 2000, transmission: "BVM", seats: 5, bags: 2, image: polo.url },
+  { id: "duster", name: "Dacia Duster", category: "suv", pricePerDay: 110, deposit: 2500, transmission: "BVM", seats: 5, bags: 3, image: duster.url },
+  { id: "sportage", name: "Kia Sportage BVA", category: "suv", pricePerDay: 180, deposit: 4000, transmission: "BVA", seats: 5, bags: 4, image: sportage.url },
+  { id: "octavia", name: "Skoda Octavia BVA", category: "luxe", pricePerDay: 150, deposit: 3000, transmission: "BVA", seats: 5, bags: 4, image: octavia.url },
+  { id: "classec", name: "Mercedes-Benz Classe C", category: "luxe", pricePerDay: 320, deposit: 8000, transmission: "BVA", seats: 5, bags: 3, image: classec.url },
+  { id: "jogger", name: "Dacia Jogger", category: "monospace", pricePerDay: 140, deposit: 3000, transmission: "BVM", seats: 7, bags: 4, image: jogger.url },
+  { id: "p5008", name: "Peugeot 5008 BVA", category: "monospace", pricePerDay: 220, deposit: 5000, transmission: "BVA", seats: 7, bags: 4, image: p5008.url },
 ];
 
 export function carById(id: string | null | undefined): Car | undefined {
@@ -73,5 +73,6 @@ export function placeById(id: string | null | undefined): Place | undefined {
   return PLACES.find((p) => p.id === id);
 }
 
-export const WHATSAPP_NUMBER = "21621241000";
-export const PHONE_DISPLAY = "+216 21 241 000";
+// Placeholders until the business gives its real numbers.
+export const WHATSAPP_NUMBER = "21600000000";
+export const PHONE_DISPLAY = "+216 00 000 000";

@@ -82,10 +82,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Auto Minutes Tunisie" },
+      { title: "Loca Auto" },
       { name: "description", content: "Location de voitures en Tunisie : prix clairs, livraison aéroport, assistance 24h/24." },
-      { name: "author", content: "Auto Minutes" },
-      { property: "og:title", content: "Auto Minutes Tunisie" },
+      { name: "author", content: "Loca Auto" },
+      { property: "og:title", content: "Loca Auto" },
       { property: "og:description", content: "Location de voitures en Tunisie : prix clairs, livraison aéroport, assistance 24h/24." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

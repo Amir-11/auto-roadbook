@@ -14,7 +14,7 @@ export function Navbar() {
   return (
     <header className="fixed inset-x-0 top-3 z-40 px-3 sm:px-6">
       <div className="glass mx-auto flex h-14 max-w-7xl items-center justify-between gap-3 rounded-full pr-2 pl-4 shadow-card sm:pl-5">
-        <a href="#top" aria-label="Auto Minutes" className="shrink-0">
+        <a href="#top" aria-label="Loca Auto" className="shrink-0">
           <Logo className="[&>span]:hidden sm:[&>span]:inline" />
         </a>
         <nav aria-label={tr("Navigation principale", "Main navigation")} className="hidden items-center gap-1 lg:flex">

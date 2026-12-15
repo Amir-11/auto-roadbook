@@ -32,7 +32,7 @@ export function Footer() {
           </p>
         </div>
       </div>
-      <p className="border-t border-border py-5 text-center text-xs text-muted-foreground">© Auto Minutes Tunisie</p>
+      <p className="border-t border-border py-5 text-center text-xs text-muted-foreground">© Loca Auto</p>
     </footer>
   );
 }

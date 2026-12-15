@@ -86,7 +86,7 @@ export const submitBookingRequest = createServerFn({ method: "POST" })
 
     const result = await notifyOwner(
       {
-        subject: "Nouvelle demande de réservation — Auto Minutes",
+        subject: "Nouvelle demande de réservation — Loca Auto",
         text: lines.join("\n"),
         ...(data.email ? { replyTo: data.email } : {}),
       },

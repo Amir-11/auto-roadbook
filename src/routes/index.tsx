@@ -11,7 +11,7 @@ import { Hero } from "@/components/site/hero";
 import { Navbar } from "@/components/site/navbar";
 import { Reviews } from "@/components/site/reviews";
 
-const TITLE = "Auto Minutes Tunisie — Location de voiture, prix clairs en DT";
+const TITLE = "Loca Auto — Location de voiture, prix clairs en DT";
 const DESCRIPTION =
   "Louez votre voiture en Tunisie : livraison gratuite aux aéroports de Tunis, Djerba, Enfidha et Monastir, prix clairs en dinars, enchère inversée entre agences et assistance 24h/24.";
 

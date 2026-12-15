@@ -7,23 +7,17 @@ export function Logo({ className }: { className?: string }) {
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <svg viewBox="0 0 64 64" className="size-8 shrink-0" aria-hidden="true">
         <defs>
-          <linearGradient id="am-logo" x1="0" y1="0" x2="1" y2="1">
+          <linearGradient id="brand-logo" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stopColor="var(--primary)" />
             <stop offset="1" stopColor="var(--primary-glow)" />
           </linearGradient>
         </defs>
-        <circle cx="32" cy="32" r="24" fill="none" stroke="url(#am-logo)" strokeWidth="6" />
-        <path
-          d="M32 18v14l10 7"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+        <circle cx="32" cy="32" r="24" fill="none" stroke="url(#brand-logo)" strokeWidth="6" />
+        <path d="M10 30h14M40 30h14M32 40v15" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
+        <circle cx="32" cy="32" r="6" fill="currentColor" />
       </svg>
       <span className="font-display text-lg font-extrabold tracking-tight">
-        Auto<span className="text-gradient">Minutes</span>
+        Loca<span className="text-gradient">Auto</span>
       </span>
     </span>
   );

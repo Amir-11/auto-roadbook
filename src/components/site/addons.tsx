@@ -30,7 +30,7 @@ function CarSelect({ value, onChange, label }: { value: string; onChange: (id: s
 export function Addons() {
   const { tr, money, days, addons, toggleAddon, selectedCarId, setSelectedCarId, openBooking } = useApp();
   const [months, setMonths] = useState(6);
-  const [lldCarId, setLldCarId] = useState("clio");
+  const [lldCarId, setLldCarId] = useState("p208");
   const car = carById(selectedCarId) ?? FLEET[0]!;
   const lldCar = carById(lldCarId) ?? FLEET[0]!;
   const q = quote(car.pricePerDay, days, addons);
