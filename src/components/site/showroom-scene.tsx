@@ -168,25 +168,36 @@ export default function ShowroomScene({
   hotspots,
   spinning,
   distance,
+  active,
+  lite,
 }: {
   paint: string;
   hotspots: Hotspot[];
   spinning: boolean;
   distance: number;
+  /** False while the stage is off screen: rendering stops so scrolling stays smooth. */
+  active: boolean;
+  /** Phones: lower resolution and no mirror floor (it renders the scene a second time). */
+  lite: boolean;
 }) {
   const [ready, setReady] = useState(false);
   const [activeSpot, setActiveSpot] = useState<string | null>(null);
 
   return (
     <div className="absolute inset-0" data-scene-ready={ready ? "" : undefined}>
-      <Canvas dpr={[1, 1.6]} camera={{ position: [5.6, 2.3, 6.4], fov: 30 }} gl={{ antialias: true }}>
+      <Canvas
+        frameloop={active ? "always" : "never"}
+        dpr={lite ? [1, 1.25] : [1, 1.6]}
+        camera={{ position: [5.6, 2.3, 6.4], fov: 30 }}
+        gl={{ antialias: !lite, powerPreference: "high-performance" }}
+      >
         <color attach="background" args={["#09090b"]} />
         <fog attach="fog" args={["#09090b", 12, 26]} />
         <ambientLight intensity={0.25} />
         <spotLight position={[4, 7, 4]} angle={0.5} penumbra={1} intensity={140} color="#ffffff" />
         <spotLight position={[-6, 3.5, -5]} angle={0.6} penumbra={1} intensity={55} color="#ff6a10" />
         <spotLight position={[6, 2.5, -6]} angle={0.6} penumbra={1} intensity={60} color="#9fb4ff" />
-        <Environment resolution={256}>
+        <Environment resolution={lite ? 128 : 256}>
           <Lightformer intensity={2.2} position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[9, 3, 1]} />
           <Lightformer intensity={1.4} position={[-6, 1.5, 0]} rotation-y={Math.PI / 2} scale={[12, 0.7, 1]} />
           <Lightformer intensity={1.4} position={[6, 1.5, 0]} rotation-y={-Math.PI / 2} scale={[12, 0.7, 1]} />
@@ -196,19 +207,23 @@ export default function ShowroomScene({
 
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]}>
           <circleGeometry args={[30, 64]} />
-          <MeshReflectorMaterial
-            blur={[320, 90]}
-            resolution={512}
-            mixBlur={1}
-            mixStrength={14}
-            roughness={0.85}
-            depthScale={1}
-            minDepthThreshold={0.4}
-            maxDepthThreshold={1.4}
-            color="#0d0d11"
-            metalness={0.6}
-            mirror={0.5}
-          />
+          {lite ? (
+            <meshStandardMaterial color="#0d0d11" metalness={0.6} roughness={0.55} />
+          ) : (
+            <MeshReflectorMaterial
+              blur={[320, 90]}
+              resolution={512}
+              mixBlur={1}
+              mixStrength={14}
+              roughness={0.85}
+              depthScale={1}
+              minDepthThreshold={0.4}
+              maxDepthThreshold={1.4}
+              color="#0d0d11"
+              metalness={0.6}
+              mirror={0.5}
+            />
+          )}
         </mesh>
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.004, 0]}>
           <ringGeometry args={[3.35, 3.4, 128]} />

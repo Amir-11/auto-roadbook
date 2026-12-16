@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { ClientOnly } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "motion/react";
 import { Headset, Minus, Pause, Plane, Play, Plus, Receipt, ShieldCheck } from "lucide-react";
@@ -9,6 +9,7 @@ import type { Hotspot } from "./showroom-scene";
 import { FLEET } from "@/lib/fleet";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const ShowroomScene = lazy(() => import("./showroom-scene"));
 
@@ -33,6 +34,23 @@ export function Hero() {
   const [paint, setPaint] = useState("pearl");
   const [playing, setPlaying] = useState(true);
   const [distance, setDistance] = useState(9.5);
+  const isMobile = useIsMobile();
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [stageVisible, setStageVisible] = useState(true);
+  // The 3D code is heavy: start it only once the page is interactive.
+  const [stageMounted, setStageMounted] = useState(false);
+
+  useEffect(() => {
+    const id = window.setTimeout(() => setStageMounted(true), 300);
+    const el = stageRef.current;
+    if (!el) return () => window.clearTimeout(id);
+    const io = new IntersectionObserver((entries) => setStageVisible(entries.some((e) => e.isIntersecting)));
+    io.observe(el);
+    return () => {
+      window.clearTimeout(id);
+      io.disconnect();
+    };
+  }, []);
 
   const fromPrice = Math.min(...FLEET.map((c) => c.pricePerDay));
   const fromDeposit = Math.min(...FLEET.map((c) => c.deposit));
@@ -129,16 +147,22 @@ export function Hero() {
         </motion.div>
 
         <div className="relative">
-          <div className="relative h-[340px] overflow-hidden rounded-3xl border border-border sm:h-[460px] lg:h-[560px]">
+          <div ref={stageRef} className="relative h-[340px] overflow-hidden rounded-3xl border border-border sm:h-[460px] lg:h-[560px]">
             <ClientOnly fallback={<StageFallback />}>
-              <Suspense fallback={<StageFallback />}>
-                <ShowroomScene
-                  paint={paintHex}
-                  hotspots={hotspots}
-                  spinning={playing && !reduced}
-                  distance={distance}
-                />
-              </Suspense>
+              {stageMounted ? (
+                <Suspense fallback={<StageFallback />}>
+                  <ShowroomScene
+                    paint={paintHex}
+                    hotspots={hotspots}
+                    spinning={playing && !reduced}
+                    distance={distance}
+                    active={stageVisible}
+                    lite={isMobile}
+                  />
+                </Suspense>
+              ) : (
+                <StageFallback />
+              )}
             </ClientOnly>
             <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-4">
               <div className="glass rounded-2xl px-4 py-2.5">

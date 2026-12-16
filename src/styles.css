@@ -129,6 +129,11 @@
   background-color: color-mix(in oklab, var(--surface) 72%, transparent);
   backdrop-filter: blur(16px);
   border: 1px solid var(--border);
+  /* Blurring what scrolls behind a panel is the costliest effect on phones. */
+  @media (max-width: 767px) {
+    background-color: color-mix(in oklab, var(--surface) 94%, transparent);
+    backdrop-filter: none;
+  }
 }
 
 @utility bg-gradient-primary {
@@ -174,7 +179,6 @@
   }
 
   html {
-    scroll-behavior: smooth;
     scroll-padding-top: 6rem;
   }
 

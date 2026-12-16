@@ -53,10 +53,10 @@ export function Reveal({ children, className, delay = 0 }: { children: ReactNode
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ type: "spring", stiffness: 90, damping: 18, delay }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.25, ease: "easeOut", delay: Math.min(delay, 0.1) }}
     >
       {children}
     </motion.div>

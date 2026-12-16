@@ -1,9 +1,17 @@
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
 import { useApp } from "./app-context";
 import { Logo, Segmented, WhatsAppIcon } from "./bits";
 import { WHATSAPP_NUMBER } from "@/lib/fleet";
 
 export function Navbar() {
   const { lang, setLang, currency, setCurrency, tr } = useApp();
+  const [open, setOpen] = useState(false);
+  const currencyOptions = [
+    { value: "TND" as const, label: "DT" },
+    { value: "EUR" as const, label: "€" },
+    { value: "USD" as const, label: "$" },
+  ];
   const links = [
     { href: "#flotte", label: tr("Nos voitures", "Fleet") },
     { href: "#enchere", label: tr("Enchère", "Auction") },
@@ -38,16 +46,9 @@ export function Navbar() {
               { value: "en", label: "EN" },
             ]}
           />
-          <Segmented
-            label={tr("Devise", "Currency")}
-            value={currency}
-            onChange={setCurrency}
-            options={[
-              { value: "TND", label: "DT" },
-              { value: "EUR", label: "€" },
-              { value: "USD", label: "$" },
-            ]}
-          />
+          <div className="hidden sm:block">
+            <Segmented label={tr("Devise", "Currency")} value={currency} onChange={setCurrency} options={currencyOptions} />
+          </div>
           <a
             href={`https://wa.me/${WHATSAPP_NUMBER}`}
             target="_blank"
@@ -57,8 +58,40 @@ export function Navbar() {
           >
             <WhatsAppIcon className="size-5" />
           </a>
+          <button
+            type="button"
+            aria-label={open ? tr("Fermer le menu", "Close menu") : tr("Ouvrir le menu", "Open menu")}
+            aria-expanded={open}
+            aria-controls="menu-mobile"
+            onClick={() => setOpen((o) => !o)}
+            className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border bg-background/60 lg:hidden"
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
         </div>
       </div>
+      {open ? (
+        <nav
+          id="menu-mobile"
+          aria-label={tr("Menu", "Menu")}
+          className="glass mx-auto mt-2 max-w-7xl rounded-3xl p-2 shadow-card lg:hidden"
+        >
+          {links.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              onClick={() => setOpen(false)}
+              className="block rounded-2xl px-4 py-3 text-base font-medium active:bg-accent/60"
+            >
+              {l.label}
+            </a>
+          ))}
+          <div className="flex items-center justify-between border-t border-border px-4 pt-3 pb-2 sm:hidden">
+            <span className="text-sm text-muted-foreground">{tr("Devise", "Currency")}</span>
+            <Segmented label={tr("Devise", "Currency")} value={currency} onChange={setCurrency} options={currencyOptions} />
+          </div>
+        </nav>
+      ) : null}
     </header>
   );
 }
