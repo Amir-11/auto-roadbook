@@ -1,22 +1,15 @@
 # Loca Auto
 
-https://tn.auto-minutes.com/ rebuild this 1000x better
+Loca Auto is a modern car rental and fleet operations management platform built for rental agencies in Tunisia—streamlining vehicle availability, booking calendars, contract and customer records, insurance/technical inspection (visite technique) & maintenance tracking, and billing in one centralized dashboard.
 
-This project was built with [Lovable](https://lovable.dev).
+Detailed Project Description
+Fleet & Vehicle Readiness: Track vehicle status (Available, Rented / In Use, Maintenance, or Alert), mileage (km), fuel level, maintenance intervals (vidange), insurance expiration, and technical inspection deadlines.
 
-**Live app**: https://auto-roadbook.lovable.app
+Reservations & Scheduling: Manage pickup/drop-off calendars, rental durations, driver/customer details, and real-time fleet availability without double-bookings.
 
-## Build with Lovable
+Billing, Deposits & Reporting: Handle rental pricing, security deposits, invoices/receipts, expenses, and monthly revenue/utilization metrics.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/b041248b-2382-4a2a-adea-1910f4a78308).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Built for Local Operations: Designed around Tunisian vehicle registration formats (TUN), local compliance dates, and clear French/Arabic/English-ready workflows for agency teams.
 
 ```sh
 git clone <this-repository-url>
