@@ -1,19 +1,19 @@
 # Loca Auto
 
-Loca Auto is a modern car rental and fleet operations management platform built for rental agencies in Tunisia—streamlining vehicle availability, booking calendars, contract and customer records, insurance/technical inspection (visite technique) & maintenance tracking, and billing in one centralized dashboard.
+Client-facing car rental and 3D vehicle booking web app for Tunisia.
 
-Detailed Project Description
-Fleet & Vehicle Readiness: Track vehicle status (Available, Rented / In Use, Maintenance, or Alert), mileage (km), fuel level, maintenance intervals (vidange), insurance expiration, and technical inspection deadlines.
+## Features
+- Interactive 3D showroom stage with camera/zoom controls, color tint presets, and hotspot callouts.
+- Client booking flow with transparent daily rates (starting from 70 DT/day), airport delivery options (TUN, DJE, NBE, MIR), and 24/7 concierge support.
+- Multi-language (FR / EN) and multi-currency (DT / EUR / USD) controls plus direct WhatsApp contact.
 
-Reservations & Scheduling: Manage pickup/drop-off calendars, rental durations, driver/customer details, and real-time fleet availability without double-bookings.
+## Tech Stack
+- React, TypeScript, Vite, Tailwind CSS, TanStack tooling
+- Drizzle ORM & Supabase
+- Bun / Lovable workflow
 
-Billing, Deposits & Reporting: Handle rental pricing, security deposits, invoices/receipts, expenses, and monthly revenue/utilization metrics.
-
-Built for Local Operations: Designed around Tunisian vehicle registration formats (TUN), local compliance dates, and clear French/Arabic/English-ready workflows for agency teams.
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+## Local Setup
+```bash
+bun install
+bun run dev
 ```
